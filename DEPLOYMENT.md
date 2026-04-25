@@ -2,10 +2,17 @@
 
 This document outlines the steps to take the **Muhurat Heritage Platform** live for a commercial sale.
 
-## 1. Hosting Infrastructure
-- **Frontend**: Deploy the HTML/CSS/JS files to **Vercel**, **Netlify**, or **Cloudflare Pages**.
-- **Backend**: Deploy the NestJS engine to **Railway.app**, **Render.com**, or **AWS Elastic Beanstalk**.
-- **Database**: Provision a **PostgreSQL** instance (Railway or Supabase).
+## 🚀 Hosting on Vercel (Frontend)
+The Next.js storefront (`muhurat-web`) is optimized for Vercel:
+1. Connect your GitHub repository: `https://github.com/heyvideoes-eng/Muhurta`.
+2. Set the **Root Directory** to `muhurat-web`.
+3. Configure the environment variable: `NEXT_PUBLIC_API_URL` pointing to your live backend.
+4. Vercel will automatically build and deploy your luxury storefront.
+
+## 📦 Backend Infrastructure
+Deploy the NestJS engine (`muhurat-backend`) to **Railway.app**, **Render.com**, or **AWS**:
+- Provision a **PostgreSQL** instance (Railway or Supabase).
+- Update the backend `.env` with production keys.
 
 ## 2. Environment Configuration (.env)
 Create a `.env` file in the backend production environment with:
