@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhurat — Your Heritage Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --champagne: #F9F7F2;
+            --ivory: #FFFFFF;
+            --old-gold: #B88E2F;
+            --charcoal: #1A1A1A;
+            --border: rgba(0,0,0,0.08);
+            --transition: 0.6s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit', sans-serif; background-color: var(--champagne); color: var(--charcoal); line-height: 1.6; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+        header { padding: 40px 0; border-bottom: 1px solid var(--border); background: var(--ivory); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Cormorant Garamond', serif; font-size: 32px; letter-spacing: 0.15em; text-decoration: none; color: inherit; }
+
+        .account-layout { display: grid; grid-template-columns: 280px 1fr; gap: 60px; padding: 60px 0; }
+
+        /* SIDEBAR NAVIGATION */
+        .account-nav { display: flex; flex-direction: column; gap: 15px; }
+        .nav-link { text-decoration: none; color: inherit; font-size: 14px; text-transform: uppercase; letter-spacing: 0.15em; padding: 15px 0; border-bottom: 1px solid transparent; opacity: 0.5; transition: 0.3s; }
+        .nav-link.active { opacity: 1; border-bottom-color: var(--old-gold); color: var(--old-gold); font-weight: 500; }
+        .nav-link:hover { opacity: 1; }
+
+        /* CONTENT SECTIONS */
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+        
+        h1 { font-family: 'Cormorant Garamond', serif; font-size: 42px; margin-bottom: 40px; font-weight: 400; }
+        h1 em { font-style: italic; color: var(--old-gold); }
+
+        /* ORDER CARDS */
+        .order-card { background: var(--ivory); border: 1px solid var(--border); padding: 30px; border-radius: 4px; margin-bottom: 30px; }
+        .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 1px solid rgba(0,0,0,0.04); }
+        .order-id { font-weight: 600; font-size: 14px; letter-spacing: 0.05em; }
+        .status-badge { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; background: rgba(184, 142, 47, 0.1); color: var(--old-gold); padding: 6px 12px; border-radius: 20px; }
+
+        .tracking-stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 30px; position: relative; }
+        .step { text-align: center; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.4; }
+        .step.active { opacity: 1; font-weight: 600; color: var(--old-gold); }
+        .step::after { content: ''; display: block; height: 2px; background: #eee; margin-top: 10px; }
+        .step.active::after { background: var(--old-gold); }
+
+        /* CERTIFICATE VAULT */
+        .cert-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        .cert-item { background: var(--ivory); padding: 25px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .cert-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; }
+        .btn-download { background: transparent; border: 1px solid var(--border); padding: 10px 20px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer; transition: 0.3s; }
+        .btn-download:hover { border-color: var(--old-gold); color: var(--old-gold); }
+
+        @media (max-width: 900px) {
+            .account-layout { grid-template-columns: 1fr; }
+            .account-nav { flex-direction: row; overflow-x: auto; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+            .nav-link { white-space: nowrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a href="muhurat_1.html" class="logo">MUHURAT</a>
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5;">Atelier Access Granted</div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="account-layout">
+            
+            <aside class="account-nav">
+                <a href="#" class="nav-link active" onclick="showSection('orders', this)">Heritage Orders</a>
+                <a href="#" class="nav-link" onclick="showSection('wishlist', this)">The Collection</a>
+                <a href="#" class="nav-link" onclick="showSection('vault', this)">Certificate Vault</a>
+                <a href="#" class="nav-link" onclick="showSection('settings', this)">Atelier Settings</a>
+                <a href="#" class="nav-link" style="color: #FF6B6B; opacity: 0.8; margin-top: 40px;" onclick="app.logout()">Sign Out</a>
+            </aside>
+
+            <div class="account-content">
+                
+                <!-- ORDERS SECTION -->
+                <section id="orders" class="content-section active">
+                    <h1>Your <em>Heritage</em> Orders</h1>
+                    
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="order-id">Order #MH-2026-9921</div>
+                            <div class="status-badge">In Artisanal Crafting</div>
+                        </div>
+                        <div class="tracking-stepper">
+                            <div class="step active">Placed</div>
+                            <div class="step active">Crafting</div>
+                            <div class="step">Hallmarking</div>
+                            <div class="step">Delivery</div>
+                        </div>
+                        <div style="display: flex; gap: 20px; align-items: center;">
+                            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=100" style="width: 80px; height: 80px; object-fit: cover;">
+                            <div>
+                                <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 20px;">Ethereal Heritage Choker</h4>
+                                <p style="font-size: 13px; opacity: 0.6;">Expected Arrival: 02 May - 05 May</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="order-id">Order #MH-2026-8814</div>
+                            <div class="status-badge" style="background: rgba(76, 175, 80, 0.1); color: #4CAF50;">Delivered</div>
+                        </div>
+                        <div style="display: flex; gap: 20px; align-items: center;">
+                            <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&q=80&w=100" style="width: 80px; height: 80px; object-fit: cover;">
+                            <div>
+                                <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 20px;">Sculpted Heritage Studs</h4>
+                                <p style="font-size: 13px; opacity: 0.6;">Delivered on 14 April, 2026</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VAULT SECTION -->
+                <section id="vault" class="content-section">
+                    <h1>Certificate <em>Vault</em></h1>
+                    <p style="margin-bottom: 40px; opacity: 0.6;">Secure access to your digital authenticity and hallmark certifications.</p>
+                    
+                    <div class="cert-grid">
+                        <div class="cert-item">
+                            <div>
+                                <h4>Ethereal Heritage Choker</h4>
+                                <p style="font-size: 12px; opacity: 0.5;">BIS Hallmark • 22K Gold • HM-X892</p>
+                            </div>
+                            <button class="btn-download">Download PDF</button>
+                        </div>
+                        <div class="cert-item">
+                            <div>
+                                <h4>Sculpted Heritage Studs</h4>
+                                <p style="font-size: 12px; opacity: 0.5;">Authenticity Report • IGI Certified</p>
+                            </div>
+                            <button class="btn-download">Download PDF</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- WISHLIST SECTION -->
+                <section id="wishlist" class="content-section">
+                    <h1>The <em>Collection</em></h1>
+                    <div style="text-align: center; padding: 100px 0; opacity: 0.4;">
+                        <p>Your saved heritage pieces will appear here.</p>
+                    </div>
+                </section>
+
+                <!-- SETTINGS SECTION -->
+                <section id="settings" class="content-section">
+                    <h1>Atelier <em>Settings</em></h1>
+                    <div style="max-width: 500px;">
+                        <div style="margin-bottom: 30px;">
+                            <label style="display: block; font-size: 11px; text-transform: uppercase; margin-bottom: 10px; opacity: 0.5;">Full Name</label>
+                            <input type="text" value="Ananya Sharma" style="width: 100%; padding: 15px; border: 1px solid var(--border);">
+                        </div>
+                        <div style="margin-bottom: 30px;">
+                            <label style="display: block; font-size: 11px; text-transform: uppercase; margin-bottom: 10px; opacity: 0.5;">Primary Address</label>
+                            <textarea style="width: 100%; padding: 15px; border: 1px solid var(--border); font-family: inherit;">14th Floor, Heritage Towers, MG Road, Bangalore 560001</textarea>
+                        </div>
+                        <button class="btn-download" style="width: 100%; padding: 15px;">Update Profile</button>
+                    </div>
+                </section>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script src="muhurat-api.js"></script>
+    <script src="muhurat-app.js"></script>
+    <script>
+        function showSection(sectionId, linkEl) {
+            // Update Navigation
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            linkEl.classList.add('active');
+
+            // Update Content
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhurat — Ethereal Heritage, Modern Silhouette</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --champagne: #F9F7F2;
+            --ivory: #FFFFFF;
+            --old-gold: #B88E2F;
+            --gold-matte: #D4AF37;
+            --charcoal: #1A1A1A;
+            --bronze: #8D775F;
+            --emerald: #2D4F36;
+            --sand: #E8DCC4;
+            --border: rgba(0,0,0,0.06);
+            --ff-serif: 'Cormorant Garamond', serif;
+            --ff-sans: 'Outfit', sans-serif;
+            --transition: 0.6s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--champagne);
+            color: var(--charcoal);
+            font-family: var(--ff-sans);
+            font-weight: 300;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--ff-serif);
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* ANNOUNCEMENT BAR */
+        .announcement-bar {
+            background: var(--charcoal);
+            color: var(--champagne);
+            text-align: center;
+            padding: 10px 0;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 400;
+            position: relative;
+            z-index: 1001;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(249, 247, 242, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .header-inner {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            height: 90px;
+        }
+
+        .nav-left ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-left a {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-left a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--old-gold);
+            transform: scaleX(0);
+            transition: var(--transition);
+            transform-origin: right;
+        }
+
+        .nav-left a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .logo {
+            font-family: var(--ff-serif);
+            font-size: 36px;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            text-align: center;
+            color: var(--charcoal);
+        }
+
+        .nav-right {
+            display: flex;
+            justify-content: flex-end;
+            gap: 24px;
+        }
+
+        .nav-right svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 1.2;
+        }
+
+        .nav-right button {
+            transition: var(--transition);
+            color: var(--charcoal);
+        }
+
+        .nav-right button:hover {
+            color: var(--old-gold);
+            transform: scale(1.1);
+        }
+
+        /* DRAWER & OVERLAY STYLES */
+        .overlay { position: fixed; inset: 0; background: var(--ivory); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 40px; }
+        .overlay.active { display: flex; }
+        .search-container { width: 100%; max-width: 800px; text-align: center; }
+        .search-container input { width: 100%; border: none; border-bottom: 2px solid var(--charcoal); font-size: 48px; font-family: var(--ff-serif); outline: none; padding: 20px 0; background: transparent; text-align: center; }
+        
+        .drawer { position: fixed; top: 0; right: -450px; width: 100%; max-width: 450px; height: 100vh; background: var(--ivory); z-index: 2000; transition: 0.6s cubic-bezier(0.2, 0, 0.2, 1); box-shadow: -10px 0 30px rgba(0,0,0,0.1); padding: 40px; display: flex; flex-direction: column; }
+        .drawer.active { right: 0; }
+        .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .drawer-header h3 { font-size: 24px; }
+        .drawer-content { flex: 1; }
+        .close-btn { background: none; border: none; font-size: 32px; cursor: pointer; opacity: 0.6; transition: 0.3s; line-height: 1; }
+        .close-btn:hover { opacity: 1; color: var(--old-gold); }
+        
+        .form-group { margin-bottom: 24px; }
+        .form-group label { display: block; font-size: 11px; text-transform: uppercase; margin-bottom: 8px; opacity: 0.6; letter-spacing: 0.1em; }
+        .form-group input { width: 100%; padding: 15px; border: 1px solid var(--border); outline: none; font-family: inherit; transition: 0.3s; }
+        .form-group input:focus { border-color: var(--old-gold); }
+
+        .cart-item-empty { text-align: center; margin-top: 100px; opacity: 0.5; font-size: 14px; }
+        .drawer-footer { border-top: 1px solid var(--border); padding-top: 30px; }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background-color: #f2f2f2;
+        }
+
+        .hero-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.95;
+            transition: transform 10s ease;
+        }
+
+        .hero:hover .hero-image {
+            transform: scale(1.05);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(249,247,242,0.85) 0%, rgba(249,247,242,0.3) 50%, transparent 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 650px;
+            padding-left: 80px;
+        }
+
+        .hero-eyebrow {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: var(--old-gold);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .hero-eyebrow::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--old-gold);
+        }
+
+        .hero-title {
+            font-size: 84px;
+            margin-bottom: 24px;
+            color: var(--charcoal);
+            line-height: 1.1;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            font-family: var(--ff-serif);
+            color: var(--old-gold);
+        }
+
+        .hero-description {
+            font-size: 20px;
+            margin-bottom: 48px;
+            color: rgba(0,0,0,0.6);
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 20px 48px;
+            background: var(--charcoal);
+            color: var(--ivory);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 1px solid var(--charcoal);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--charcoal);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--charcoal);
+        }
+
+        .btn-outline:hover {
+            background: var(--charcoal);
+            color: var(--ivory);
+        }
+
+        /* TRUST SECTION */
+        .trust {
+            padding: 80px 0;
+            background: var(--ivory);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .trust-inner {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .trust-item svg {
+            width: 24px;
+            height: 24px;
+            stroke-width: 1.2;
+            color: var(--old-gold);
+        }
+
+        .trust-content h4 {
+            font-family: var(--ff-sans);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .trust-content p {
+            font-size: 12px;
+            color: rgba(0,0,0,0.4);
+        }
+
+        /* CATEGORY SECTION */
+        .categories {
+            padding: 140px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .section-header h2 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: rgba(0,0,0,0.5);
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .category-card {
+            position: relative;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            background-color: #eee;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .category-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 50px;
+            color: var(--ivory);
+            transition: var(--transition);
+        }
+
+        .category-name {
+            font-size: 32px;
+            margin-bottom: 12px;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .category-link {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-name {
+            transform: translateY(0);
+        }
+
+        .category-card:hover .category-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* BRAND STORY */
+        .brand-story {
+            padding: 160px 0;
+            background: var(--charcoal);
+            color: var(--champagne);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-story::before {
+            content: 'MUHURAT';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20vw;
+            font-family: var(--ff-serif);
+            opacity: 0.03;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .story-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .story-content h2 {
+            font-size: 64px;
+            margin-bottom: 40px;
+            line-height: 1.1;
+        }
+
+        .story-content p {
+            font-size: 22px;
+            line-height: 1.8;
+            opacity: 0.8;
+            margin-bottom: 50px;
+            font-weight: 300;
+        }
+
+        /* EDITORIAL QUOTES */
+        .editorial {
+            padding: 120px 0;
+            background: var(--ivory);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .editorial-quote {
+            padding-right: 50px;
+        }
+
+        .editorial-quote blockquote {
+            font-family: var(--ff-serif);
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .editorial-quote blockquote::before {
+            content: '“';
+            position: absolute;
+            top: -40px;
+            left: -30px;
+            font-size: 100px;
+            color: var(--old-gold);
+            opacity: 0.3;
+        }
+
+        .editorial-quote cite {
+            font-style: normal;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: rgba(0,0,0,0.5);
+            display: block;
+        }
+
+        /* FEATURED PRODUCTS */
+        .featured {
+            padding: 140px 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .product-card {
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            margin-bottom: 24px;
+            background: #f7f7f7;
+        }
+
+        .product-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .wishlist-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 5;
+            color: var(--charcoal);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .product-card:hover .wishlist-icon {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--old-gold);
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .product-name {
+            font-family: var(--ff-serif);
+            font-size: 22px;
+            margin-bottom: 8px;
+            letter-spacing: 0.02em;
+        }
+
+        .product-price {
+            font-size: 17px;
+            color: rgba(0,0,0,0.7);
+        }
+
+        .quick-add {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26,26,26,0.95);
+            color: var(--ivory);
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            transform: translateY(0); /* PERMANENTLY VISIBLE */
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+
+        .product-image-wrapper:hover .quick-add {
+            transform: translateY(0);
+        }
+
+        /* NEWSLETTER */
+        .newsletter {
+            padding: 140px 0;
+            background: var(--sand);
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 56px;
+            margin-bottom: 24px;
+        }
+
+        .newsletter p {
+            font-size: 18px;
+            opacity: 0.7;
+            margin-bottom: 60px;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--ivory);
+            padding: 10px;
+            border-radius: 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            background: none;
+            border: none;
+            color: var(--charcoal);
+            font-family: inherit;
+            font-size: 16px;
+            padding: 15px 25px;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background: var(--charcoal);
+            color: var(--ivory);
+            padding: 0 40px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 12px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            background: var(--old-gold);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 120px 0 60px;
+            background: var(--charcoal);
+            color: var(--champagne);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 100px;
+            margin-bottom: 100px;
+        }
+
+        .footer-logo {
+            font-family: var(--ff-serif);
+            font-size: 32px;
+            margin-bottom: 30px;
+            display: block;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-desc {
+            font-size: 15px;
+            opacity: 0.6;
+            margin-bottom: 40px;
+            max-width: 320px;
+            line-height: 1.8;
+        }
+
+        .footer-col h5 {
+            font-family: var(--ff-sans);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: var(--old-gold);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 15px;
+        }
+
+        .footer-col a {
+            font-size: 15px;
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            color: var(--old-gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            opacity: 0.4;
+        }
+
+        /* REVEAL ON SCROLL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1200px) {
+            .footer-grid { gap: 40px; }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 64px; }
+            .category-grid { grid-template-columns: repeat(2, 1fr); }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .editorial-grid { grid-template-columns: 1fr; gap: 60px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-left, .nav-right .search, .nav-right .account { display: none; }
+            .hero { height: 75vh; }
+            .hero-content { padding-left: 30px; }
+            .hero-title { font-size: 48px; }
+            .category-grid { grid-template-columns: 1fr; }
+            .product-grid { grid-template-columns: 1fr; }
+            .trust-inner { grid-template-columns: 1fr 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 60px; }
+            .section-header h2 { font-size: 42px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="flex: 1;"></div>
+            <div style="flex: 2;">Free complimentary shipping on orders over ₹4,999 — Sculpted for the Modern Woman</div>
+            <div class="currency-selector" style="flex: 1; text-align: right;">
+                <select onchange="console.log('Currency changed:', this.value)" style="background: transparent; color: white; border: none; font-family: inherit; font-size: 10px; text-transform: uppercase; cursor: pointer; outline: none;">
+                    <option value="INR">INR (₹)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="AED">AED (د.إ)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <nav class="nav-left">
+                    <ul>
+                        <li><a href="#shop">Shop</a></li>
+                        <li><a href="#collections">Collections</a></li>
+                        <li><a href="#story">Our Story</a></li>
+                    </ul>
+                </nav>
+
+                <a href="#" class="logo">MUHURAT</a>
+
+                <div class="nav-right">
+                    <button class="search" onclick="toggleSearch()" aria-label="Search">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </button>
+                    <button class="wishlist" onclick="toggleDrawer('wishlist-drawer')" aria-label="Wishlist">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    </button>
+                    <button class="account account-status-toggle" onclick="app.openDrawer('account-drawer')" aria-label="Account">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    </button>
+                    <button class="cart" onclick="app.openDrawer('cart-drawer')" aria-label="Cart" style="position: relative;">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                        <span class="cart-count" style="position: absolute; top: -5px; right: -5px; background: var(--old-gold); color: white; font-size: 9px; width: 15px; height: 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600;">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <img src="https://images.unsplash.com/photo-1611085583191-a3b1a30a354e?auto=format&fit=crop&q=80&w=2000" class="hero-image" alt="Luxury Jewellery Background" id="heroImg">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content reveal">
+                <span class="hero-eyebrow">A Modern Heirloom</span>
+                <h1 class="hero-title">Antique Soul,<br><em>Modern</em> Silhouette</h1>
+                <p class="hero-description">Bridging the gap between timeless heritage and contemporary sophistication. Discover jewellery sculpted for the effortless elegance of today.</p>
+                <div class="hero-actions">
+                    <a href="#shop" class="btn">Explore the Edit</a>
+                    <a href="#collections" class="btn btn-outline" style="margin-left: 20px;">The Lookbook</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust">
+        <div class="container">
+            <div class="trust-inner">
+                <div class="trust-item reveal">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    <div class="trust-content">
+                        <h4>Secure Checkout</h4>
+                        <p>256-bit encryption</p>
+                    </div>
+                </div>
+                <div class="trust-item reveal" style="transition-delay: 0.1s;">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>
+                    <div class="trust-content">
+                        <h4>Premium Finish</h4>
+                        <p>Hand-polished gold</p>
+                    </div>
+                </div>
+                <div class="trust-item reveal" style="transition-delay: 0.2s;">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                    <div class="trust-content">
+                        <h4>Easy Shipping</h4>
+                        <p>Across India</p>
+                    </div>
+                </div>
+                <div class="trust-item reveal" style="transition-delay: 0.3s;">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <div class="trust-content">
+                        <h4>Expert Support</h4>
+                        <p>WhatsApp Styling</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories" id="shop">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Browse Categories</h2>
+                <p>Explore our curated selections of modern antique masterpieces, designed to be worn and treasured.</p>
+            </div>
+            <div class="category-grid">
+                <a href="#" class="category-card reveal">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=800" alt="Necklaces" id="catNecklace">
+                    <div class="category-overlay">
+                        <h3 class="category-name">Necklaces</h3>
+                        <span class="category-link">View Collection</span>
+                    </div>
+                </a>
+                <a href="#" class="category-card reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800" alt="Earrings" id="catEarrings">
+                    <div class="category-overlay">
+                        <h3 class="category-name">Earrings</h3>
+                        <span class="category-link">View Collection</span>
+                    </div>
+                </a>
+                <a href="#" class="category-card reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=800" alt="Rings" id="catRings">
+                    <div class="category-overlay">
+                        <h3 class="category-name">Rings</h3>
+                        <span class="category-link">View Collection</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="editorial">
+        <div class="container">
+            <div class="editorial-grid">
+                <div class="editorial-quote reveal">
+                    <blockquote>"Muhurat pieces have this rare ability to feel like a discovered treasure from another era, yet they fit perfectly into a contemporary wardrobe."</blockquote>
+                    <cite>— Editorial Style Notes, 2026</cite>
+                </div>
+                <div class="editorial-image reveal" style="transition-delay: 0.2s;">
+                    <div class="category-card" style="aspect-ratio: 3/2;">
+                        <img src="https://images.unsplash.com/photo-1512163143273-bde0e3cc7407?auto=format&fit=crop&q=80&w=1200" alt="Editorial Visual" id="editorialImg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="brand-story" id="story">
+        <div class="container">
+            <div class="story-content reveal">
+                <span class="hero-eyebrow" style="color: var(--old-gold); justify-content: center;">Our Identity</span>
+                <h2>Heirloom textures,<br>contemporary ease.</h2>
+                <p>Muhurat is a tribute to the woman who respects the weight of tradition but walks with the lightness of the now. We redefine antique craftsmanship—removing the bridal heaviness to reveal sculptural elegance that feels at home in every moment.</p>
+                <a href="#" class="btn btn-outline" style="color: var(--champagne); border-color: var(--champagne);">Our Craft Story</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured" id="collections">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>The Signature Edit</h2>
+                <p>Highly coveted pieces that define the Muhurat aesthetic. Modern heritage, crafted for today.</p>
+            </div>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card reveal">
+                    <div class="product-image-wrapper">
+                        <img src="muhurat_hero_jewelry_1777094959780.png" alt="Muhurat Heritage Gold Choker" class="hero-image">
+                        <button class="wishlist-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </button>
+                        <button class="quick-add">Add to Bag</button>
+                    </div>
+                    <span class="product-tag">Modern Antique</span>
+                    <h4 class="product-name">Ethereal Choker</h4>
+                    <p class="product-price">₹12,499</p>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card reveal" style="transition-delay: 0.1s;">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&q=80&w=800" alt="Product 2" id="prod2">
+                        <button class="wishlist-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </button>
+                        <button class="quick-add">Add to Bag</button>
+                    </div>
+                    <span class="product-tag">Daily Luxury</span>
+                    <h4 class="product-name">Sculpted Studs</h4>
+                    <p class="product-price">₹4,299</p>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card reveal" style="transition-delay: 0.2s;">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&q=80&w=800" alt="Product 3" id="prod3">
+                        <button class="wishlist-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </button>
+                        <button class="quick-add">Add to Bag</button>
+                    </div>
+                    <span class="product-tag">Statement Piece</span>
+                    <h4 class="product-name">Heritage Bangle</h4>
+                    <p class="product-price">₹8,999</p>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card reveal" style="transition-delay: 0.3s;">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&q=80&w=800" alt="Product 4" id="prod4">
+                        <button class="wishlist-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </button>
+                        <button class="quick-add">Add to Bag</button>
+                    </div>
+                    <span class="product-tag">Limited Drop</span>
+                    <h4 class="product-name">Emerald Aura Ring</h4>
+                    <p class="product-price">₹6,499</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ONLINE EXCLUSIVES -->
+    <section class="featured" style="background: var(--ivory); padding-top: 0; border-bottom: 1px solid var(--border);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Online <em>Exclusives</em></h2>
+                <p>Limited edition masterpieces, meticulously crafted and available only through our digital atelier.</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card reveal">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1611085583191-a3b1a30a354e?auto=format&fit=crop&q=80&w=800" alt="Exclusive 1">
+                        <div class="quick-add">Exclusive Piece</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Heritage Coin Choker</h3>
+                        <p class="price">₹18,499</p>
+                    </div>
+                </div>
+                <div class="product-card reveal" style="transition-delay: 0.1s;">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=800" alt="Exclusive 2">
+                        <div class="quick-add">Limited Edition</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Jadau Fusion Studs</h3>
+                        <p class="price">₹9,999</p>
+                    </div>
+                </div>
+                <div class="product-card reveal" style="transition-delay: 0.2s;">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=800" alt="Exclusive 3">
+                        <div class="quick-add">Online Only</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Rose Gold Rajwada Ring</h3>
+                        <p class="price">₹12,800</p>
+                    </div>
+                </div>
+                <div class="product-card reveal" style="transition-delay: 0.3s;">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800" alt="Exclusive 4">
+                        <div class="quick-add">Last few pieces</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Victorian Polish Jhumkas</h3>
+                        <p class="price">₹14,200</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GIFTING GUIDE -->
+    <section class="gifting" style="padding: 120px 0; background: var(--champagne);">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="hero-eyebrow" style="justify-content: center; margin-bottom: 24px;">Thoughtful Tokens</span>
+                <h2>Gifts of <em>Heritage</em></h2>
+                <p>Curated selections for the moments that matter most, from personal milestones to grand celebrations.</p>
+            </div>
+            <div class="category-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="category-card reveal" style="aspect-ratio: 16/9;">
+                    <img src="https://images.unsplash.com/photo-1584302179602-e4c3d3fd629d?auto=format&fit=crop&q=80&w=1200" alt="Gifting 1">
+                    <div class="category-overlay" style="background: rgba(0,0,0,0.2);">
+                        <h3 class="category-name" style="font-size: 42px;">The Heirloom Gift</h3>
+                        <span class="category-link">Shop Luxury Gifts</span>
+                    </div>
+                </div>
+                <div class="category-card reveal" style="aspect-ratio: 16/9; transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=1200" alt="Gifting 2">
+                    <div class="category-overlay" style="background: rgba(0,0,0,0.2);">
+                        <h3 class="category-name" style="font-size: 42px;">Digital Gift Cards</h3>
+                        <span class="category-link">Send Instant Love</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- PERSONALIZATION: STYLE HERITAGE -->
+        <section class="personalization-section reveal" style="padding: 120px 0; background: var(--ivory);">
+            <div class="container">
+                <div class="section-header" style="margin-bottom: 70px; text-align: center;">
+                    <span class="product-tag" style="justify-content: center;">Bespoke Experience</span>
+                    <h2 style="font-size: 56px; font-family: var(--ff-serif); margin: 20px 0;">Your Style <em>Heritage</em></h2>
+                    <p style="font-size: 18px; opacity: 0.6; max-width: 600px; margin: 0 auto;">Select your preferred aesthetic for a collection curated specifically for your persona.</p>
+                </div>
+                <div class="personalization-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;">
+                    <div class="style-card active" style="border: 1px solid var(--old-gold); padding: 50px 30px; text-align: center; cursor: pointer; background: var(--sand); transition: all 0.4s ease;">
+                        <h4 style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.2em; margin: 0;">Antique Jadau</h4>
+                    </div>
+                    <div class="style-card" style="border: 1px solid rgba(0,0,0,0.05); padding: 50px 30px; text-align: center; cursor: pointer; transition: all 0.4s ease;">
+                        <h4 style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.2em; margin: 0;">Victorian Polish</h4>
+                    </div>
+                    <div class="style-card" style="border: 1px solid rgba(0,0,0,0.05); padding: 50px 30px; text-align: center; cursor: pointer; transition: all 0.4s ease;">
+                        <h4 style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.2em; margin: 0;">Modern Temple</h4>
+                    </div>
+                    <div class="style-card" style="border: 1px solid rgba(0,0,0,0.05); padding: 50px 30px; text-align: center; cursor: pointer; transition: all 0.4s ease;">
+                        <h4 style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.2em; margin: 0;">Royal Polki</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="reveal">
+                <span class="hero-eyebrow" style="justify-content: center; margin-bottom: 16px;">The Heritage Circle</span>
+                <h2>Join the Inner Circle</h2>
+                <p>Subscribe to receive early access to new drops, editorial edits, and a glimpse into the world of Muhurat.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <span class="footer-logo">MUHURAT</span>
+                    <p class="footer-desc">Curating modern antique jewellery for the contemporary woman. Heritage textures, redefined for the lightness of today.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Discover</h5>
+                    <ul>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                        <li><a href="#">The Edit</a></li>
+                        <li><a href="#">Gifts</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>World of Muhurat</h5>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Craftsmanship</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Journal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Concierge</h5>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Jewellery Care</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Muhurat. All Rights Reserved. Sculpted for today.</p>
+                <div class="footer-legal">
+                    <a href="#" style="margin-left: 20px; opacity: 0.4;">Privacy</a>
+                    <a href="#" style="margin-left: 20px; opacity: 0.4;">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WISHLIST DRAWER -->
+    <div id="wishlist-drawer" class="drawer">
+        <div class="drawer-header">
+            <h3>Your Collection</h3>
+            <button class="close-btn" onclick="toggleDrawer('wishlist-drawer')">&times;</button>
+        </div>
+        <div class="drawer-content">
+            <div class="cart-item-empty">Your wishlist is currently empty.</div>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn" style="width: 100%;">Share Collection</button>
+        </div>
+    </div>
+
+    <!-- SEARCH OVERLAY -->
+    <div id="search-overlay" class="overlay">
+        <button class="close-btn" onclick="toggleSearch()" style="position: absolute; top: 40px; right: 40px;">&times;</button>
+        <div class="search-container">
+            <input type="text" placeholder="Explore Heritage..." id="search-input">
+            <p style="margin-top: 30px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.4;">Trending: Victorian Choker, Jadau Bangles, Signature Edit</p>
+            
+            <!-- SEARCH PERSONALIZATION -->
+            <div style="margin-top: 80px; text-align: left;">
+                <h4 style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 30px; opacity: 0.6;">Curated For Your Persona</h4>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+                    <div style="cursor: pointer;">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=400" style="width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 15px;">
+                        <h5 style="margin: 0; font-size: 14px; font-family: var(--ff-serif);">The Royal Heirloom</h5>
+                        <p style="margin: 5px 0; font-size: 11px; opacity: 0.5;">Based on your interest in Polki</p>
+                    </div>
+                    <div style="cursor: pointer;">
+                        <img src="https://images.unsplash.com/photo-1616745302203-5cb3b52a7086?auto=format&fit=crop&q=80&w=400" style="width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 15px;">
+                        <h5 style="margin: 0; font-size: 14px; font-family: var(--ff-serif);">Victorian Elegance</h5>
+                        <p style="margin: 5px 0; font-size: 11px; opacity: 0.5;">Recently admired aesthetic</p>
+                    </div>
+                    <div style="cursor: pointer;">
+                        <img src="https://images.unsplash.com/photo-1589128777073-263566ae5e4d?auto=format&fit=crop&q=80&w=400" style="width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 15px;">
+                        <h5 style="margin: 0; font-size: 14px; font-family: var(--ff-serif);">Modern Minimalist</h5>
+                        <p style="margin: 5px 0; font-size: 11px; opacity: 0.5;">Trending in your region</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div id="cart-drawer" class="drawer">
+        <div class="drawer-header">
+            <h3>Your Selection</h3>
+            <button class="close-btn" onclick="toggleDrawer('cart-drawer')">&times;</button>
+        </div>
+        <div class="drawer-content">
+            <div class="cart-item-empty">Your atelier selection is empty.</div>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn" style="width: 100%;">Checkout</button>
+        </div>
+    </div>
+
+    <!-- ACCOUNT DRAWER -->
+    <div id="account-drawer" class="drawer">
+        <div class="drawer-header">
+            <h3>Atelier Login</h3>
+            <button class="close-btn" onclick="toggleDrawer('account-drawer')">&times;</button>
+        </div>
+        <div class="drawer-content">
+            <form style="margin-top: 20px;">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••">
+                </div>
+                <button type="button" class="btn" style="width: 100%; margin-top: 20px;">Sign In</button>
+                
+                <div style="margin: 20px 0; text-align: center; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5;">
+                    Or Continue With
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <button type="button" onclick="alert('🔱 Google Auth Initializing...')" style="background: #fff; color: #000; border: 1px solid #ddd; padding: 10px; font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                        Google
+                    </button>
+                    <button type="button" onclick="continueWithWhatsApp()" style="background: #25D366; color: #fff; border: none; padding: 10px; font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        WhatsApp
+                    </button>
+                </div>
+
+                <p style="text-align: center; margin-top: 30px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5;">
+                    New to Muhurat? <a href="#" style="color: var(--old-gold); text-decoration: underline;">Register</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- CORE APP SCRIPT -->
+    <script src="muhurat-api.js"></script>
+    <script src="muhurat-app.js"></script>
+
+    <script>
+        // GSAP Entrance Animations
+        gsap.from(".hero-content > *", {
+            y: 50,
+            opacity: 0,
+            duration: 1.2,
+            stagger: 0.2,
+            ease: "power4.out"
+        });
+
+        // Toggle Drawer Function (Compatibility)
+        function toggleDrawer(id) {
+            app.openDrawer(id);
+        }
+
+        // Quick Add Function
+        function quickAdd(id, name, price, image) {
+            app.addToCart({ id, name, price, image });
+        }
+
+        // Reveal on Scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

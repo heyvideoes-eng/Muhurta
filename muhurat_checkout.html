@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhurat — Secure Checkout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --champagne: #F9F7F2;
+            --ivory: #FFFFFF;
+            --old-gold: #B88E2F;
+            --charcoal: #1A1A1A;
+            --border: rgba(0,0,0,0.08);
+            --transition: 0.6s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit', sans-serif; background-color: var(--champagne); color: var(--charcoal); line-height: 1.6; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+        header { padding: 40px 0; text-align: center; border-bottom: 1px solid var(--border); background: var(--ivory); }
+        .logo { font-family: 'Cormorant Garamond', serif; font-size: 32px; letter-spacing: 0.15em; text-decoration: none; color: inherit; }
+
+        .checkout-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; padding: 60px 0; }
+
+        /* PROGRESS STEPS */
+        .steps-nav { display: flex; gap: 30px; margin-bottom: 40px; opacity: 0.4; }
+        .step-indicator { font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 600; }
+        .step-indicator.active { opacity: 1; color: var(--old-gold); }
+
+        /* FORM STYLES */
+        .checkout-section { background: var(--ivory); padding: 40px; border-radius: 4px; border: 1px solid var(--border); margin-bottom: 30px; display: none; }
+        .checkout-section.active { display: block; }
+        
+        h2 { font-family: 'Cormorant Garamond', serif; font-size: 32px; margin-bottom: 30px; font-weight: 400; }
+        h2 em { font-style: italic; color: var(--old-gold); }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .full-width { grid-column: span 2; }
+
+        input, textarea, select { width: 100%; padding: 15px; border: 1px solid var(--border); outline: none; font-family: inherit; transition: 0.3s; }
+        input:focus { border-color: var(--old-gold); }
+
+        .btn { width: 100%; padding: 20px; background: var(--charcoal); color: var(--ivory); border: 1px solid var(--charcoal); text-transform: uppercase; letter-spacing: 0.2em; font-size: 13px; font-weight: 500; cursor: pointer; transition: var(--transition); margin-top: 30px; }
+        .btn:hover { background: transparent; color: var(--charcoal); }
+
+        /* ORDER SUMMARY */
+        .order-summary { background: var(--charcoal); color: var(--ivory); padding: 40px; border-radius: 4px; position: sticky; top: 40px; }
+        .order-summary h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; }
+        
+        .summary-item { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 14px; opacity: 0.7; }
+        .total-row { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; margin-top: 20px; display: flex; justify-content: space-between; font-size: 20px; font-weight: 500; }
+        .total-row span:last-child { color: var(--old-gold); }
+
+        /* PAYMENT OPTIONS */
+        .payment-card { border: 1px solid var(--border); padding: 20px; margin-bottom: 15px; cursor: pointer; display: flex; align-items: center; gap: 15px; transition: 0.3s; }
+        .payment-card:hover, .payment-card.selected { border-color: var(--old-gold); background: rgba(184, 142, 47, 0.05); }
+
+        @media (max-width: 900px) {
+            .checkout-layout { grid-template-columns: 1fr; }
+            .order-summary { position: static; margin-top: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="muhurat_1.html" class="logo">MUHURAT</a>
+    </header>
+
+    <main class="container">
+        <div class="checkout-layout">
+            
+            <div class="checkout-flow">
+                <div class="steps-nav">
+                    <span class="step-indicator active" id="nav-1">1. Destination</span>
+                    <span class="step-indicator" id="nav-2">2. Shipping</span>
+                    <span class="step-indicator" id="nav-3">3. Payment</span>
+                </div>
+
+                <!-- STEP 1: ADDRESS -->
+                <section class="checkout-section active" id="step-1">
+                    <h2>Delivery <em>Destination</em></h2>
+                    <div class="form-grid">
+                        <input type="text" placeholder="First Name" class="full-width">
+                        <input type="email" placeholder="Email Address">
+                        <input type="tel" placeholder="Mobile Number">
+                        <textarea placeholder="Complete Shipping Address (with landmarks)" class="full-width" rows="4"></textarea>
+                        <input type="text" placeholder="City">
+                        <input type="text" placeholder="PIN Code">
+                    </div>
+                    <button class="btn" onclick="goToStep(2)">Proceed to Shipping</button>
+                </section>
+
+                <!-- STEP 2: SHIPPING -->
+                <section class="checkout-section" id="step-2">
+                    <h2>Shipping <em>Curation</em></h2>
+                    <div class="payment-card selected">
+                        <input type="radio" checked>
+                        <div>
+                            <strong>Complimentary Insured Shipping</strong>
+                            <p style="font-size: 12px; opacity: 0.6;">3-5 Business Days • Fully Insured</p>
+                        </div>
+                        <span style="margin-left: auto;">FREE</span>
+                    </div>
+                    <div class="payment-card">
+                        <input type="radio">
+                        <div>
+                            <strong>Atelier Priority Express</strong>
+                            <p style="font-size: 12px; opacity: 0.6;">1-2 Business Days • Next Flight Out</p>
+                        </div>
+                        <span style="margin-left: auto;">₹499</span>
+                    </div>
+                    <button class="btn" onclick="goToStep(3)">Proceed to Payment</button>
+                    <p style="text-align: center; margin-top: 20px; font-size: 12px; cursor: pointer;" onclick="goToStep(1)">← Back to Address</p>
+                </section>
+
+                <!-- STEP 3: PAYMENT -->
+                <section class="checkout-section" id="step-3">
+                    <h2>The <em>Secure</em> Payment</h2>
+                    <div class="payment-card selected">
+                        <img src="https://img.icons8.com/color/48/000000/razorpay.png" width="24">
+                        <strong>Razorpay (India)</strong>
+                        <span style="font-size: 11px; opacity: 0.5; margin-left: auto;">UPI, Cards, Netbanking</span>
+                    </div>
+                    <div class="payment-card">
+                        <img src="https://img.icons8.com/color/48/000000/stripe.png" width="24">
+                        <strong>Stripe (Global)</strong>
+                        <span style="font-size: 11px; opacity: 0.5; margin-left: auto;">International Cards</span>
+                    </div>
+                    <button class="btn" onclick="processOrder()">Authorize Payment</button>
+                    <p style="text-align: center; margin-top: 20px; font-size: 12px; cursor: pointer;" onclick="goToStep(2)">← Back to Shipping</p>
+                </section>
+            </div>
+
+            <!-- SUMMARY SIDEBAR -->
+            <aside class="order-summary">
+                <h3>Selection <em>Summary</em></h3>
+                <div class="summary-item">
+                    <span>Ethereal Heritage Choker</span>
+                    <span>₹18,499</span>
+                </div>
+                <div class="summary-item">
+                    <span>Shipping</span>
+                    <span>Complimentary</span>
+                </div>
+                <div class="summary-item">
+                    <span>GST (3%)</span>
+                    <span>₹555</span>
+                </div>
+                <div class="total-row">
+                    <span>Total Payable</span>
+                    <span>₹19,054</span>
+                </div>
+                <p style="font-size: 10px; opacity: 0.5; margin-top: 20px; text-align: center; letter-spacing: 0.05em;">SECURE 256-BIT ENCRYPTED TRANSACTION</p>
+            </aside>
+
+        </div>
+    </main>
+
+    <script src="muhurat-api.js"></script>
+    <script src="muhurat-app.js"></script>
+    <script>
+        function goToStep(stepNumber) {
+            // Hide all sections
+            document.querySelectorAll('.checkout-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.step-indicator').forEach(s => s.classList.remove('active'));
+
+            // Show target section
+            document.getElementById(`step-${stepNumber}`).classList.add('active');
+            document.getElementById(`nav-${stepNumber}`).classList.add('active');
+            
+            // Mark previous steps as active too
+            for(let i=1; i<=stepNumber; i++) {
+                document.getElementById(`nav-${i}`).classList.add('active');
+            }
+        }
+
+        async function processOrder() {
+            app.showNotification('Initiating Secure Gateway...');
+            setTimeout(() => {
+                alert('🔱 Order Placed Successfully! \nYour heritage selection has been confirmed. \nRedirecting to your account...');
+                localStorage.removeItem('muhurat_cart');
+                window.location.href = 'muhurat_account.html';
+            }, 1500);
+        }
+    </script>
+
+</body>
+</html>

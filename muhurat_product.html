@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhurat — Ethereal Heritage Choker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --champagne: #F9F7F2;
+            --ivory: #FFFFFF;
+            --old-gold: #B88E2F;
+            --charcoal: #1A1A1A;
+            --border: rgba(0,0,0,0.08);
+            --transition: 0.6s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        .cart-count { background: var(--old-gold); color: white; font-size: 9px; width: 15px; height: 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; position: absolute; top: -5px; right: -5px; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit', sans-serif; background-color: var(--ivory); color: var(--charcoal); overflow-x: hidden; line-height: 1.6; }
+
+        .container { max-width: 1440px; margin: 0 auto; padding: 0 60px; }
+
+        /* HEADER (Simplified for PDP) */
+        header { padding: 30px 0; border-bottom: 1px solid var(--border); background: var(--ivory); position: sticky; top: 0; z-index: 100; }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Cormorant Garamond', serif; font-size: 32px; letter-spacing: 0.1em; text-decoration: none; color: inherit; }
+
+        /* PRODUCT GRID */
+        .pdp-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 80px; padding: 80px 0; }
+
+        /* GALLERY */
+        .gallery-container { position: sticky; top: 120px; }
+        .main-image-wrapper { 
+            aspect-ratio: 4/5; 
+            background: var(--champagne); 
+            overflow: hidden; 
+            cursor: zoom-in; 
+            position: relative;
+        }
+        .main-image-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .main-image-wrapper:hover img { transform: scale(1.1); }
+
+        .thumbnails { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 20px; }
+        .thumb { aspect-ratio: 1/1; background: var(--champagne); border: 1px solid transparent; cursor: pointer; transition: 0.3s; }
+        .thumb.active { border-color: var(--old-gold); }
+        .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* PRODUCT INFO */
+        .product-meta { padding-top: 20px; }
+        .brand-eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--old-gold); margin-bottom: 15px; display: block; }
+        h1 { font-family: 'Cormorant Garamond', serif; font-size: 48px; line-height: 1.1; margin-bottom: 20px; font-weight: 400; }
+        .price { font-size: 28px; margin-bottom: 40px; font-weight: 300; }
+        .desc { font-size: 16px; opacity: 0.7; margin-bottom: 40px; line-height: 1.8; }
+
+        .pdp-actions { display: flex; flex-direction: column; gap: 15px; margin-bottom: 60px; }
+        .btn { padding: 22px; background: var(--charcoal); color: var(--ivory); border: 1px solid var(--charcoal); text-transform: uppercase; letter-spacing: 0.2em; font-size: 13px; font-weight: 500; cursor: pointer; transition: var(--transition); text-align: center; }
+        .btn:hover { background: transparent; color: var(--charcoal); }
+        .btn-outline { background: transparent; color: var(--charcoal); }
+
+        /* SPECIFICATION LEDGER */
+        .spec-ledger { border-top: 1px solid var(--border); padding-top: 40px; }
+        .spec-ledger h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; margin-bottom: 25px; }
+        .spec-row { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid rgba(0,0,0,0.04); font-size: 14px; }
+        .spec-row span:first-child { opacity: 0.5; text-transform: uppercase; font-size: 11px; letter-spacing: 0.1em; }
+        .spec-row span:last-child { font-weight: 500; }
+
+        .trust-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 60px; }
+        .badge-item { text-align: center; }
+        .badge-item svg { width: 24px; height: 24px; color: var(--old-gold); margin-bottom: 10px; }
+        .badge-item p { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; }
+
+        /* MOBILE */
+        @media (max-width: 1024px) {
+            .pdp-grid { grid-template-columns: 1fr; gap: 40px; }
+            .container { padding: 0 30px; }
+            h1 { font-size: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a href="muhurat_1.html" class="logo">MUHURAT</a>
+            <div class="pdp-nav" style="display: flex; gap: 20px; align-items: center;">
+                <a href="muhurat_1.html" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5;">Collections</a>
+                <button onclick="app.openDrawer('cart-drawer')" style="position: relative; background: none; border: none; cursor: pointer;">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 20px; height: 20px;"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="pdp-grid">
+            <!-- GALLERY SECTION -->
+            <div class="gallery-container">
+                <div class="main-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=1200" alt="Muhurat Heritage Piece" id="mainImage">
+                </div>
+                <div class="thumbnails">
+                    <div class="thumb active"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=400"></div>
+                    <div class="thumb"><img src="https://images.unsplash.com/photo-1611085583191-a3b1a30a354e?auto=format&fit=crop&q=80&w=400"></div>
+                    <div class="thumb"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=400"></div>
+                    <div class="thumb"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=400"></div>
+                </div>
+            </div>
+
+            <!-- INFO SECTION -->
+            <div class="product-meta">
+                <span class="brand-eyebrow">The Signature Edit</span>
+                <h1>Ethereal Heritage<br>Coin Choker</h1>
+                <p class="price">₹18,499</p>
+
+                <p class="desc">A sculptural masterpiece bridging heritage textures with modern ease. This Nakshi-crafted choker features hand-pressed coin motifs, redefined with a contemporary matte gold finish for the modern woman who values the weight of tradition but walks with the lightness of today.</p>
+
+                <div class="pdp-actions">
+                    <button class="btn" onclick="app.addToCart({id: 'heritage-choker', name: 'Ethereal Heritage Coin Choker', price: 18499, image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=1200'})">Add to Atelier Bag</button>
+                    <button class="btn btn-outline" onclick="window.location.href='https://wa.me/91XXXXXXXXXX'">Enquire with Stylist</button>
+                </div>
+
+                <div class="spec-ledger">
+                    <h3>Technical <em>Specifications</em></h3>
+                    <div class="spec-row">
+                        <span>Metal Purity</span>
+                        <span>22K BIS Hallmarked Gold</span>
+                    </div>
+                    <div class="spec-row">
+                        <span>Net Gold Weight</span>
+                        <span>14.28 Grams</span>
+                    </div>
+                    <div class="spec-row">
+                        <span>Hallmark ID</span>
+                        <span>HM-MH-2026-X892</span>
+                    </div>
+                    <div class="spec-row">
+                        <span>Stone Specs</span>
+                        <span>Hand-selected Burmese Rubies (0.12ct)</span>
+                    </div>
+                    <div class="spec-row">
+                        <span>Crafting Time</span>
+                        <span>Ready to Ship (1-3 Days)</span>
+                    </div>
+                </div>
+
+                <div class="trust-badges">
+                    <div class="badge-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        <p>Certified Authenticity</p>
+                    </div>
+                    <div class="badge-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <p>Insured Shipping</p>
+                    </div>
+                    <div class="badge-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                        <p>Luxury Packaging</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- APP ENGINE -->
+    <script src="muhurat-api.js"></script>
+    <script src="muhurat-app.js"></script>
+
+    <script>
+        // Simple Thumbnail Switcher
+        const thumbs = document.querySelectorAll('.thumb');
+        const mainImg = document.getElementById('mainImage');
+
+        thumbs.forEach(thumb => {
+            thumb.addEventListener('click', () => {
+                thumbs.forEach(t => t.classList.remove('active'));
+                thumb.classList.add('active');
+                mainImg.src = thumb.querySelector('img').src;
+            });
+        });
+    </script>
+
+    <!-- DRAWER STRUCTURE (Global for all pages) -->
+    <div id="cart-drawer" class="drawer" style="position: fixed; top: 0; right: -450px; width: 100%; max-width: 450px; height: 100vh; background: #fff; z-index: 2000; transition: 0.6s cubic-bezier(0.2, 0, 0.2, 1); box-shadow: -10px 0 30px rgba(0,0,0,0.1); padding: 40px; display: flex; flex-direction: column;">
+        <style>
+            .drawer.active { right: 0; }
+            .cart-items-container { flex: 1; overflow-y: auto; margin-top: 20px; }
+        </style>
+        <div class="drawer-header" style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="font-family: serif; font-size: 24px;">Your Atelier Bag</h3>
+            <button onclick="app.closeDrawers()" style="font-size: 30px; background: none; border: none; cursor: pointer;">✕</button>
+        </div>
+        <div class="cart-items-container">
+            <!-- Items rendered by app.js -->
+        </div>
+        <div class="drawer-footer" style="border-top: 1px solid rgba(0,0,0,0.1); padding-top: 20px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <span>Subtotal</span>
+                <span class="cart-total-amount">₹0</span>
+            </div>
+            <button class="btn" style="width: 100%;">Secure Checkout</button>
+        </div>
+    </div>
+</body>
+</html>
+
